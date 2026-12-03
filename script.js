@@ -17,7 +17,7 @@ const observer = new IntersectionObserver((entries) => {
 document.querySelectorAll('.feed-item').forEach(el => observer.observe(el));
 
 // ===== 3. Отправка формы в Telegram =====
-const TELEGRAM_TOKEN = '9058966100:AAGiS0XoEc-uyDvqssQ9-lGbAiROcy9qWGs'; 
+const TELEGRAM_TOKEN = '9058966100:AAHp8W6lhe_O4x8o8HUZVwozuFT5AUVc9Mk'; 
 const TELEGRAM_CHAT_ID = '899480972';
 
 const form = document.getElementById('santaForm');
