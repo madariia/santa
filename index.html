@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тайный Санта 🎅</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ГИРЛЯНДА -->
+  <div class="garland-container">
+    <img src="imagine/Лампы.png" alt="Гирлянда 1" class="garland-img">
+    <img src="imagine/Лампы2.png" alt="Гирлянда 2" class="garland-img">
+    <img src="imagine/Лампы.png" alt="Гирлянда 1" class="garland-img">
+    <img src="imagine/Лампы2.png" alt="Гирлянда 2" class="garland-img">
+  </div>
+
+  <!-- ЕДИНЫЙ ДИНАМИЧЕСКИЙ ФОН -->
+  <div class="bg-layer" style="background-image: url('imagine/ФОН.JPG');"></div>
+
+  <!-- ЛЕНТА -->
+  <main class="feed">
+    
+    <!-- 1. Рука и шар -->
+    <div class="hand-container">
+      <img src="imagine/Рука.png" alt="Рука" class="hand-img">
+      <img src="imagine/Шар.png" alt="Шар" class="ball-img" id="magicBall">
+    </div>
+
+    <!-- 2. Текстовые блоки -->
+    <section class="feed-item from-left">
+      <p>Привет! Это Тайный Санта 🎄</p>
+    </section>
+
+    <section class="feed-item from-right">
+      <p>Скоро мы обменяемся подарками!</p>
+    </section>
+
+    <section class="feed-item from-left">
+      <p>Но сначала — пара вопросов.</p>
+    </section>
+
+  </main>
+
+  <!-- АНКЕТА -->
+  <section class="form-section">
+    <h2>Подтвердите участие в Тайном Санте</h2>
+    <p class="form-intro">
+      Чтобы мы могли всё организовать, пожалуйста, заполните анкету до 4 декабря.
+      Это займёт всего пару минут!
+    </p>
+
+    <form id="santaForm">
+      <label>
+        Ваше имя *
+        <input type="text" name="name" placeholder="Как к вам обращаться" required>
+      </label>
+
+      <label>
+        Telegram или телефон для связи *
+        <input type="text" name="contact" placeholder="@username или +7..." required>
+      </label>
+
+      <fieldset>
+        <legend>Будете ли вы участвовать в обмене подарками? *</legend>
+        <label><input type="radio" name="participate" value="Да, с удовольствием!" required> Да, с удовольствием!</label>
+        <label><input type="radio" name="participate" value="Нет, к сожалению, не смогу"> Нет, к сожалению, не смогу</label>
+      </fieldset>
+
+      <label>
+        Три слова, которые описывают твой вайб
+        <textarea name="vibe" rows="2" placeholder="Например: уют, тепло, магия"></textarea>
+      </label>
+
+      <label>
+        Твой любимый цвет
+        <textarea name="color" rows="2" placeholder="Например: пудрово-розовый"></textarea>
+      </label>
+
+      <label>
+        Что тебя реально радует?
+        <select name="joy">
+          <option value="">-- Выбери вариант --</option>
+          <option value="косметика">косметика</option>
+          <option value="аксессуары">аксессуары</option>
+          <option value="вкусняшки">вкусняшки</option>
+          <option value="что-то для танцев">что-то для танцев</option>
+          <option value="мелочи для дома">мелочи для дома</option>
+          <option value="сюрприз-впечатление">сюрприз-впечатление</option>
+        </select>
+      </label>
+
+      <label>
+        Чего бы ты НЕ хотела получить в подарок?
+        <textarea name="avoid" rows="2" placeholder="аллергии, запахи, «не дари мне кружки», религиозные/личные темы — всё, что важно знать"></textarea>
+      </label>
+
+      <label>
+        Любимый вкус
+        <select name="taste">
+          <option value="">-- Выбери вариант --</option>
+          <option value="сладкое">сладкое</option>
+          <option value="соленое">соленое</option>
+          <option value="кислое">кислое</option>
+          <option value="острое">острое</option>
+          <option value="другое">другое</option>
+        </select>
+      </label>
+
+      <label>
+        Кто ты из WINKS?
+        <textarea name="winks" rows="2" placeholder="Дарси???"></textarea>
+      </label>
+
+      <label>
+        Если бы ты была коктейлем, то каким?
+        <textarea name="cocktail" rows="2" placeholder="Текила Санрайз, Мохито, Секс на пляже"></textarea>
+      </label>
+
+      <label>
+        Любимый трек
+        <textarea name="track" rows="2" placeholder="ДИНАААААСТИИИЯ"></textarea>
+      </label>
+
+      <fieldset>
+        <legend>Есть ли аллергии или ограничения?</legend>
+        <label><input type="radio" name="allergies" value="Нет" onclick="toggleInput('allergy_details', false)"> Нет</label>
+        <label><input type="radio" name="allergies" value="Да" onclick="toggleInput('allergy_details', true)"> Да</label>
+        <input type="text" id="allergy_details" name="allergy_details" placeholder="Напиши, какие именно" style="display:none; margin-top: 5px;">
+      </fieldset>
+
+      <fieldset>
+        <legend>Что тебе приятнее?</legend>
+        <label><input type="radio" name="preference" value="полезное"> полезное</label>
+        <label><input type="radio" name="preference" value="смешное"> смешное</label>
+        <label><input type="radio" name="preference" value="красивое"> красивое</label>
+      </fieldset>
+
+      <label>
+        Если ты не знаешь, что мне подарить, подари…
+        <textarea name="default_gift" rows="2" placeholder="Напиши свой вариант"></textarea>
+      </label>
+
+      <!-- БЛОК С ПРАВИЛАМИ -->
+      <div class="rules-box">
+        <h3>Правила Тайного Санты</h3>
+        <ol>
+          <li>Стоимость подарка: <strong>1000–1500 рублей</strong>.</li>
+          <li>Дарим подарки <strong>29 декабря</strong>. Если кого-то не будет, можно передать подарок заранее — <strong>25 декабря</strong>.</li>
+          <li>По всем вопросам пишите мне: <strong>@iammadariia</strong></li>
+        </ol>
+      </div>
+
+      <button type="submit">Отправить анкету</button>
+      <p id="formStatus" class="status"></p>
+    </form>
+  </section>
+
+  <!-- ВСПЛЫВАЮЩЕЕ ОКНО С ВИДЕО -->
+  <div id="videoModal" class="modal">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal()">✕</button>
+      <h2>Спасибо! 🎄</h2>
+      <p>Твой Санта уже готовится к сюрпризу. А пока — немного праздничного настроения:</p>
+      
+      <div class="video-container">
+        <video id="video1" src="video/Sova .MP4" autoplay loop muted playsinline onclick="showSecondVideo()" class="clickable-video"></video>
+        <video id="video2" src="video/Gift.mov" loop muted playsinline style="display: none;"></video>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
